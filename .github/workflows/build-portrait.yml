@@ -24,8 +24,8 @@ jobs:
       - name: Set up Gradle cache
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Clone portrait source
-        run: git clone --depth 1 https://github.com/kertou/TVBox-mobile.git source
+      - name: Clone portrait source (fork with fixes)
+        run: git clone --depth 1 https://github.com/xiaoyeld/TVBox-mobile.git source
 
       - name: Generate local signing key
         working-directory: source
@@ -61,6 +61,6 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
-          name: TVBox 竖屏手机版 v3.1.1
+          name: TVBox 竖屏手机版 v3.1.1（换源修复版）
           files: out/*
           generate_release_notes: false
